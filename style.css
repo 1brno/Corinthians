@@ -1,115 +1,469 @@
 @charset "UTF-8";
 
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
-
-:root{
-    --font1:'Bebas Neue', sans-serif;
-    --font2:'Oswald', sans-serif;
+:root {
+    --bg: #0f0f10;
+    --surface: #17181c;
+    --surface-alt: #1f2026;
+    --text: #f5f7fa;
+    --muted: #b7bdc9;
+    --line: rgba(255, 255, 255, 0.08);
+    --primary: #f2c94c;
+    --primary-dark: #c89d18;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    --font-title: 'Bebas Neue', sans-serif;
+    --font-body: 'Inter', sans-serif;
 }
 
-
-*{
-    margin: 0PX;
-    padding: 0PX;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-html, body{
-    font-family: var(--font2);
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background:
+        linear-gradient(rgba(10, 10, 12, 0.85), rgba(10, 10, 12, 0.98)),
+        url('imagens/corinthians-old.jpg') center/cover fixed;
+    color: var(--text);
     min-height: 100vh;
-    background-color: lightslategray;
 }
 
-header{
-    background-color: black ;
-    color: white;
-    text-align: center;
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), transparent 40%);
+    pointer-events: none;
 }
 
-header > h1{
-    padding-top: 20px;
-    font-variant: small-caps;
-    font-family: var(--font1);
-    font-size: 6vw;
+.hero,
+.section,
+footer {
+    position: relative;
+    z-index: 1;
 }
 
-header > p {
-    padding-top: 5px;
-    padding-bottom: 10px;
+.hero {
+    min-height: 100vh;
+    padding: 2rem 7vw 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-header a, footer a { 
-    color: white;
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+.logo {
+    font-family: var(--font-title);
+    font-size: 2.4rem;
+    letter-spacing: 0.08em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.nav a,
+.card-link {
+    color: var(--text);
     text-decoration: none;
-    font-weight: bold;
 }
 
- header a:hover, footer a:hover{
-    text-decoration: underline;
+.nav a:hover,
+.card-link:hover {
+    color: var(--primary);
 }
 
-section{
-    padding-top: 15vh;
-    padding-bottom: 15vh;
-    line-height: 1.5em;
-    padding-left: 30px;
-    font-family: var(--font2);
-    font-size: 3.5vw;
-}
-section.imagem{
-    background-color: blue;
-    color: white;
-    box-shadow: inset 10px 10px 13px 0px rgba(0, 0, 0, 0.671);
-    background-size: cover;
-    background-attachment: fixed;
+.hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.9fr);
+    gap: 2rem;
+    align-items: center;
 }
 
-section.imagem > p {
+.tag,
+.eyebrow,
+.card-label,
+.project-card span {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.78rem;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.hero h1,
+.section h2,
+.hero-card h2 {
+    font-family: var(--font-title);
+    line-height: 1;
+    letter-spacing: 0.03em;
+}
+
+.hero h1 {
+    font-size: clamp(3.6rem, 7vw, 6.8rem);
+    max-width: 11ch;
+    margin: 1rem 0 1.2rem;
+}
+
+.description,
+.about-grid p,
+.project-card p,
+.info-card p,
+.cta-box p,
+.hero-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 1.02rem;
+}
+
+.hero-text {
+    max-width: 700px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 0.95rem 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #111;
+    box-shadow: 0 12px 30px rgba(242, 201, 76, 0.25);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+    border: 1px solid var(--line);
+    color: var(--text);
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.highlights {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: var(--muted);
+}
+
+.highlights li {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+}
+
+.hero-card,
+.info-card,
+.project-card,
+.cta-box {
+    background: rgba(23, 24, 28, 0.82);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+}
+
+.hero-card {
+    padding: 2rem;
+}
+
+.hero-card h2 {
+    font-size: 2.5rem;
+    margin: 0.8rem 0 1rem;
+}
+
+main {
+    padding: 0 7vw 5rem;
+}
+
+.section {
+    padding: 4rem 0;
+}
+
+.section-heading {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+}
+
+.section h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    max-width: 12ch;
+}
+
+.about-grid,
+.services-grid,
+.projects-grid,
+.preview-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.preview-grid {
+    grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.3fr);
+    align-items: stretch;
+}
+
+.preview-copy {
+    justify-content: center;
+}
+
+.preview-list {
+    list-style: none;
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.25rem;
+    color: var(--text);
+}
+
+.preview-list li {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.preview-frame {
+    background: rgba(23, 24, 28, 0.82);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.browser-bar {
+    display: flex;
+    gap: 0.55rem;
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.browser-bar span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.preview-screen {
+    padding: 1.6rem;
+    display: grid;
+    gap: 1.2rem;
+    min-height: 100%;
+    background:
+        linear-gradient(rgba(10, 10, 12, 0.35), rgba(10, 10, 12, 0.9)),
+        url('imagens/gazeta-press-foto-1894939-scaled-aspect-ratio-512-320.jpg') center/cover;
+}
+
+.mini-hero,
+.mini-grid div,
+.mini-panel {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(15, 15, 18, 0.72);
+    border-radius: 22px;
+    backdrop-filter: blur(8px);
+}
+
+.mini-hero {
+    padding: 1.5rem;
+}
+
+.mini-hero p {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--primary);
+    font-size: 0.72rem;
+    margin-bottom: 0.6rem;
+}
+
+.mini-hero h3 {
+    font-family: var(--font-title);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 0.95;
+    max-width: 8ch;
+    margin-bottom: 1rem;
+}
+
+.mini-actions {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.mini-actions span {
     display: inline-block;
-    border-radius: 10px;
-    padding: 5px;
-    background-color: rgba(0, 0, 0, 0.459);
-    
+    width: 140px;
+    max-width: 42%;
+    height: 42px;
+    border-radius: 999px;
+    background: var(--primary);
 }
 
-section#img1 {
-    background-image: url(imagens/corinthians-old.jpg);
-    background-position: right center; 
+.mini-actions .outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-section#img2 {
-    background-image: url(imagens/gazeta-press-foto-1894939-scaled-aspect-ratio-512-320.jpg);
-    background-position: right center;      
+.mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
 }
 
-
-
-section.normal{
-    padding-top: 3.5em;
-    padding-bottom: 1.5em;
-    background-color: white;
-    color: black;
+.mini-grid div {
+    min-height: 150px;
 }
-section > p {
-    padding-bottom: 2.5em;
+
+.mini-panel {
+    min-height: 110px;
 }
- h2{
-    background-color: black;
-    padding-top: 10px;
-    padding-bottom: 15px;
+
+.about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-card,
+.info-card {
+    min-height: 280px;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.9rem;
+}
+
+.project-card h3,
+.info-card h3 {
+    font-size: 1.5rem;
+}
+
+.project-image-one,
+.project-image-two {
+    background-size: cover;
+    background-position: center;
+}
+
+.project-image-one {
+    background-image: linear-gradient(rgba(10, 10, 12, 0.28), rgba(10, 10, 12, 0.92)), url('imagens/gazeta-press-foto-1894939-scaled-aspect-ratio-512-320.jpg');
+}
+
+.project-image-two {
+    background-image: linear-gradient(rgba(10, 10, 12, 0.28), rgba(10, 10, 12, 0.92)), url('imagens/corinthians-old.jpg');
+}
+
+.dark-card,
+.info-card,
+.cta-box {
+    background-color: rgba(19, 20, 24, 0.88);
+}
+
+.services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.9fr);
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.cta-box {
+    padding: 2rem;
+    display: grid;
+    gap: 1rem;
+}
+
+footer {
+    padding: 1.5rem 7vw 3rem;
+    color: var(--muted);
     text-align: center;
- }
- .ouvir{
-    font-family: var(--font1);
-    font-size: 1.5em;
-    color: white;
- }
+}
 
-footer{
-    size: 1em;
-    background-color: rgba(0, 0, 0, 0.596);
-    color: white;
-    text-align: center;
-    padding: 5px;
+@media (max-width: 900px) {
+    .hero-content,
+    .about-grid,
+    .preview-grid,
+    .projects-grid,
+    .services-grid,
+    .cta,
+    .mini-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .section h2,
+    .hero h1 {
+        max-width: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero,
+    main,
+    footer {
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+    }
+
+    .nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-card,
+    .project-card,
+    .info-card,
+    .cta-box {
+        border-radius: 20px;
+    }
+
+    .highlights {
+        flex-direction: column;
+    }
 }
